@@ -1,12 +1,14 @@
 (function () {
   const Browser = globalThis.LocationGuard.Browser;
   const Util = globalThis.LocationGuard.Util;
+  const I18n = globalThis.LocationGuardI18n || { language: 'en', init: async function () {}, apply: function () {}, t: function (key) { return key; } };
 
   Browser.log('popup loading');
 
   Browser.init('popup');
 
   const $ = globalThis.jQuery;
+  $.mobile.autoInitializePage = false;
   // History navigation breaks extension popups, and initialization must wait for async state.
   $.mobile.hashListeningEnabled = false;
   $.mobile.pushStateEnabled = false;
@@ -61,6 +63,11 @@
     Browser.gui.closePopup();
   }
 
+  async function lookupIpFromPopup() {
+    const link=$('#lookupIp'); link.addClass('ui-state-disabled');
+    try { const result=await Browser.rpc.call(null,'lookupIp',['ipwho',I18n.language]); $('#ipPreview').remove(); $('<li id=\"ipPreview\" data-icon=\"none\"><span></span><button class=\"ui-btn\" id=\"applyIpPopup\"></button><button class=\"ui-btn\" id=\"applyIpDefaultPopup\"></button></li>').insertAfter(link.parent()); $('#ipPreview span').text(I18n.t('location')+': '+[result.country,result.region,result.city].filter(Boolean).join(' / ')+'\n'+I18n.t('coordinates')+': '+Number(result.latitude).toFixed(6)+', '+Number(result.longitude).toFixed(6)); $('#applyIpPopup').text(I18n.t('applyFixed')).click(async()=>{await Browser.rpc.call(null,'saveFixedPos',[{latitude:result.latitude,longitude:result.longitude}]); Browser.gui.closePopup();}); $('#applyIpDefaultPopup').text(I18n.t('applyAndDefault')).click(async()=>{const st=await Browser.storage.get(); await Browser.rpc.call(null,'saveFixedPos',[{latitude:result.latitude,longitude:result.longitude}]); await Browser.rpc.call(null,'saveOptions',[{defaultLevel:'fixed',paused:st.paused,hideIcon:st.hideIcon,updateAccuracy:st.updateAccuracy,language:st.language || 'auto'}]); Browser.gui.closePopup();}); $.mobile.initializePage(); } catch(error) { window.alert(I18n.t('queryFailed')); } finally { link.removeClass('ui-state-disabled'); }
+  }
+
   async function doAction() {
     var action = $(this).attr('id');
 
@@ -97,6 +104,10 @@
         $('#savedFixedPositionsPopup').popup('open');
         break;
 
+      case 'lookupIp':
+        await lookupIpFromPopup();
+        break;
+
       default:
         if (!url) throw 'no url';
 
@@ -110,6 +121,9 @@
   }
 
   async function drawUI() {
+    const st0 = await Browser.storage.get();
+    await I18n.init(st0.language || 'auto');
+    I18n.apply(document);
     var res = window.location.href.match(/tabId=(\d+)/);
     var tabId = res ? parseInt(res[1]) : null;
 
@@ -145,6 +159,7 @@
     $('#setLevel').toggle(callUrl && !st.paused);
     $('#hideIcon').toggle(callUrl && !st.paused && !Browser.capabilities.permanentIcon()); // hiding the icon only works with page action (not browser action)
     showSavedFixedPositions(st, level, callUrl);
+    if (st.lastIpLookup) { $('#ipPreview').remove(); $('<li id="ipPreview" data-icon="none"><span></span></li>').insertAfter($('#lookupIp').parent()); $('#ipPreview span').text(I18n.t('location') + ': ' + [st.lastIpLookup.country, st.lastIpLookup.region, st.lastIpLookup.city].filter(Boolean).join(' / ') + '\n' + I18n.t('coordinates') + ': ' + Number(st.lastIpLookup.latitude).toFixed(6) + ', ' + Number(st.lastIpLookup.longitude).toFixed(6)); }
 
     $('a, input[name="level"]').on('click', doAction);
     $('input[name="savedFixedPosition"]').on('click', activateSavedFixedPosition);

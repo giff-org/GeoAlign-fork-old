@@ -1,1 +1,1 @@
-importScripts('background/statistics.js', 'common.js', 'background/main.js');
+importScripts('ip-lookup.js', 'common.js', 'background/main.js');

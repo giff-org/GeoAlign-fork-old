@@ -38,6 +38,7 @@
       }
 
       st.defaultLevel = values.defaultLevel;
+      if (values.language === 'auto' || values.language === 'en' || values.language === 'zh_CN') st.language = values.language;
       st.paused = values.paused;
       st.hideIcon = values.hideIcon;
       st.updateAccuracy = values.updateAccuracy;
@@ -153,6 +154,14 @@
       st.savedFixedPositions.splice(index, 1);
       return { bookmarks: st.savedFixedPositions };
     });
+  });
+
+
+  Browser.rpc.register('lookupIp', async function (provider, locale) {
+    const selected = provider || 'ipwho';
+    const result = await globalThis.LocationGuardIPLookup.lookup(selected, locale || 'en');
+    await mutateStorage(function (st) { st.lastIpLookup = result; });
+    return result;
   });
 
   Browser.rpc.register('clearCache', function () {

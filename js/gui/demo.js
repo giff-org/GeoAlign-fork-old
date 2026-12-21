@@ -4,6 +4,7 @@
   const L = globalThis.L;
 
   const Browser = globalThis.LocationGuard.Browser;
+  const I18n = globalThis.LocationGuardI18n;
 
   Browser.inDemo = true;
   var intro, steps;
@@ -11,9 +12,11 @@
   var showPressed, geoDone;
 
   $.mobile.ajaxEnabled = false;
+  $.mobile.autoInitializePage = false;
   $.mobile.linkBindingEnabled = false;
 
-  $(document).ready(function () {
+  $(document).ready(async function () {
+    const st0=await Browser.storage.get(); await I18n.init(st0.language || 'auto'); I18n.apply(document); $.mobile.initializePage();
     $('#left-panel').panel().enhanceWithin();
 
     $(document).on('swiperight', function (e) {
@@ -143,8 +146,8 @@
         steps: steps,
         overlayOpacity: 0,
         showStepNumbers: false,
-        skipLabel: 'Close',
-        doneLabel: 'Close',
+        skipLabel: I18n.t('close'),
+        doneLabel: I18n.t('close'),
         keyboardNavigation: 'keyboardNavigation',
       })
       .onafterchange(function () {

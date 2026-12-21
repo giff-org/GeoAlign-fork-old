@@ -92,8 +92,6 @@ context.importScripts = (...paths) => {
   importedScripts.push(...paths);
 
   for (const scriptPath of paths) {
-    if (scriptPath === 'background/statistics.js') continue;
-
     vm.runInContext(fs.readFileSync(path.join('js', scriptPath), 'utf8'), context, { filename: scriptPath });
   }
 };
@@ -102,7 +100,7 @@ vm.runInContext(fs.readFileSync('js/background.js', 'utf8'), context, {
   filename: 'background.js',
 });
 
-assert.deepEqual(importedScripts, ['background/statistics.js', 'common.js', 'background/main.js']);
+assert.deepEqual(importedScripts, ['ip-lookup.js', 'common.js', 'background/main.js']);
 assert.equal(messageListeners.length, 1);
 
 function send(method, args = []) {

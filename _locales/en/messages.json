@@ -1,0 +1,107 @@
+{
+  "extensionName": {
+    "message": "Location Guard (V3)"
+  },
+  "extensionDescription": {
+    "message": "Hide your geographic location from websites."
+  },
+  "actionTitle": {
+    "message": "Location Guard (V3)"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "levels": {
+    "message": "Privacy Levels"
+  },
+  "fixedLocation": {
+    "message": "Fixed Location"
+  },
+  "savedLocations": {
+    "message": "Saved locations"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "auto": {
+    "message": "Automatic (browser language)"
+  },
+  "english": {
+    "message": "English"
+  },
+  "simplifiedChinese": {
+    "message": "Simplified Chinese"
+  },
+  "queryCurrentIP": {
+    "message": "Query current IP location"
+  },
+  "applyFixed": {
+    "message": "Apply to fixed location"
+  },
+  "applyAndDefault": {
+    "message": "Apply and make default fixed location"
+  },
+  "applyAndSave": {
+    "message": "Apply and save as saved location"
+  },
+  "currentIPQuick": {
+    "message": "Quick locate by current IP"
+  },
+  "privacyIP": {
+    "message": "Clicking this sends your current exit IP to a third party. This is approximate IP location, not GPS."
+  },
+  "ip": {
+    "message": "IP"
+  },
+  "location": {
+    "message": "Location"
+  },
+  "coordinates": {
+    "message": "Coordinates"
+  },
+  "isp": {
+    "message": "ISP/organization"
+  },
+  "timezone": {
+    "message": "Timezone"
+  },
+  "source": {
+    "message": "Data source"
+  },
+  "fetchedAt": {
+    "message": "Queried at"
+  },
+  "currentMode": {
+    "message": "Current protection level"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "useGeoJS": {
+    "message": "Use GeoJS"
+  },
+  "useIPinfo": {
+    "message": "Use IPinfo"
+  },
+  "openOptions": {
+    "message": "Open in Options"
+  },
+  "errorTimeout": {
+    "message": "Request timed out"
+  },
+  "errorNetwork": {
+    "message": "Network error"
+  },
+  "errorRate": {
+    "message": "The service rate limit was reached"
+  },
+  "errorHTTP": {
+    "message": "The service returned an error"
+  },
+  "errorInvalid": {
+    "message": "The service returned invalid data"
+  },
+  "errorCoordinates": {
+    "message": "The service returned invalid coordinates"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "extensionName": {
+    "message": "Location Guard（V3）"
+  },
+  "extensionDescription": {
+    "message": "隐藏网站获取的地理位置。"
+  },
+  "actionTitle": {
+    "message": "Location Guard（V3）"
+  },
+  "options": {
+    "message": "选项"
+  },
+  "levels": {
+    "message": "隐私级别"
+  },
+  "fixedLocation": {
+    "message": "固定位置"
+  },
+  "savedLocations": {
+    "message": "常用位置"
+  },
+  "language": {
+    "message": "界面语言"
+  },
+  "auto": {
+    "message": "自动（跟随浏览器）"
+  },
+  "english": {
+    "message": "English"
+  },
+  "simplifiedChinese": {
+    "message": "简体中文"
+  },
+  "queryCurrentIP": {
+    "message": "查询当前 IP 位置"
+  },
+  "applyFixed": {
+    "message": "应用到固定位置"
+  },
+  "applyAndDefault": {
+    "message": "应用并设为默认固定位置"
+  },
+  "applyAndSave": {
+    "message": "应用并保存为常用位置"
+  },
+  "currentIPQuick": {
+    "message": "按当前 IP 快捷定位"
+  },
+  "privacyIP": {
+    "message": "点击后将向第三方查询当前出口 IP。结果是 IP 粗略定位，不是 GPS。"
+  },
+  "ip": {
+    "message": "IP"
+  },
+  "location": {
+    "message": "归属地"
+  },
+  "coordinates": {
+    "message": "经纬度"
+  },
+  "isp": {
+    "message": "ISP/组织"
+  },
+  "timezone": {
+    "message": "时区"
+  },
+  "source": {
+    "message": "数据源"
+  },
+  "fetchedAt": {
+    "message": "查询时间"
+  },
+  "currentMode": {
+    "message": "当前保护级别"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "useGeoJS": {
+    "message": "改用 GeoJS"
+  },
+  "useIPinfo": {
+    "message": "改用 IPinfo"
+  },
+  "openOptions": {
+    "message": "在选项页打开"
+  },
+  "errorTimeout": {
+    "message": "请求超时"
+  },
+  "errorNetwork": {
+    "message": "网络错误"
+  },
+  "errorRate": {
+    "message": "服务请求次数已达上限"
+  },
+  "errorHTTP": {
+    "message": "服务返回错误"
+  },
+  "errorInvalid": {
+    "message": "服务返回的数据无效"
+  },
+  "errorCoordinates": {
+    "message": "服务返回的坐标无效"
+  }
+}

@@ -88,6 +88,7 @@
     </style>
 
     <script src="js/common.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/vendor/jquery.js"></script>
     <script src="js/vendor/jquery-migrate.js"></script>
     <script src="js/vendor/jquery-mobile.js"></script>
@@ -100,11 +101,11 @@
       </div>
       <div data-role="popup" id="levels">
         <div data-role="controlgroup">
-          <input name="level" id="fixed" type="radio" /><label for="fixed">Use fixed location</label> <input name="level" id="high" type="radio" /><label for="high"
-            >High</label
+          <input name="level" id="fixed" type="radio" /><label for="fixed" data-i18n="useFixed">Use fixed location</label> <input name="level" id="high" type="radio" /><label for="high"
+             data-i18n="high">High</label
           >
-          <input name="level" id="medium" type="radio" /><label for="medium">Medium</label> <input name="level" id="low" type="radio" /><label for="low">Low</label>
-          <input name="level" id="real" type="radio" /><label for="real">Use real location</label>
+          <input name="level" id="medium" type="radio" /><label for="medium" data-i18n="medium">Medium</label> <input name="level" id="low" type="radio" /><label for="low" data-i18n="low">Low</label>
+          <input name="level" id="real" type="radio" /><label for="real" data-i18n="real">Use real location</label>
         </div>
       </div>
       <div data-role="popup" id="savedFixedPositionsPopup">
@@ -119,8 +120,9 @@
         </li>
         <li data-icon="pause"><a href="#" id="pause"></a></li>
         <li data-icon="pin"><a href="#" id="hideIcon">Hide icon</a></li>
-        <li data-icon="gear"><a href="#" id="options">Options</a></li>
-        <li data-icon="info"><a href="#" id="faq">What is Location Guard?</a></li>
+        <li data-icon="location"><a href="#" id="lookupIp" data-i18n="currentIPQuick">Quick locate by current IP</a></li>
+        <li data-icon="gear"><a href="#" id="options" data-i18n="options">Options</a></li>
+        <li data-icon="info"><a href="#" id="faq" data-i18n="faq">What is Location Guard?</a></li>
       </ul>
       <button class="ui-btn" id="close">Close</button>
     </div>

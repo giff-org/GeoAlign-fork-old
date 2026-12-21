@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const context = vm.createContext({ setTimeout, clearTimeout, AbortController, Date, console });
+vm.runInContext(fs.readFileSync('js/ip-lookup.js', 'utf8'), context);
+const api = context.LocationGuardIPLookup;
+const ipwho = {success:true,ip:'1.2.3.4',country:'中国',country_code:'CN',region:'北京',city:'北京',latitude:39.9,longitude:116.4,connection:{isp:'Example'},timezone:{id:'Asia/Shanghai'}};
+const geojs = {ip:'1.2.3.4',country:'China',country_code:'CN',region:'Beijing',city:'Beijing',latitude:'39.9',longitude:'116.4',organization:'Example',timezone:'Asia/Shanghai'};
+const ipinfo = {ip:'1.2.3.4',city:'Beijing',region:'Beijing',country:'CN',loc:'39.9,116.4',org:'Example',timezone:'Asia/Shanghai'};
+assert.equal(api.parseProvider('ipwho', ipwho, 'zh_CN').city, '北京');
+assert.equal(api.parseProvider('geojs', geojs, 'en').latitude, 39.9);
+assert.equal(api.parseProvider('ipinfo', ipinfo, 'en').longitude, 116.4);
+assert.throws(() => api.parseProvider('ipwho', {...ipwho, latitude: 100}, 'en'), /invalid_coordinates/);
+assert.throws(() => api.parseProvider('ipwho', {...ipwho, longitude: NaN}, 'en'), /invalid_coordinates/);
+let calls=0;
+const fetchOk = async () => { calls++; return {ok:true,status:200,json:async()=>ipwho}; };
+(async()=>{
+  const [a,b] = await Promise.all([api.lookup('ipwho','en',fetchOk), api.lookup('ipwho','en',fetchOk)]);
+  assert.equal(calls,1); assert.equal(a.ip,b.ip);
+  await assert.rejects(api.lookup('geojs','en',async()=>({ok:false,status:429})), /rate_limited/);
+  await assert.rejects(api.lookup('geojs','en',async()=>({ok:false,status:500})), /http_error/);
+  await assert.rejects(api.lookup('geojs','en',async()=>({ok:true,status:200,json:async()=>({})})), /invalid_coordinates/);
+  await assert.rejects(api.lookup('geojs','en',async()=>{const e=new Error();e.name='AbortError';throw e;}), /timeout/);
+  console.log('ip lookup smoke ok');
+})().catch((error)=>{console.error(error);process.exitCode=1;});

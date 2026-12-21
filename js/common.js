@@ -82,6 +82,7 @@ globalThis.LocationGuard = (function () {
       //
       _default: {
         paused: false,
+        language: 'auto',
         hideIcon: false,
         cachedPos: {},
         fixedPos: {

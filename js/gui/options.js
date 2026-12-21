@@ -4,6 +4,8 @@
 
   const Browser = globalThis.LocationGuard.Browser;
   const PlanarLaplace = globalThis.LocationGuard.PlanarLaplace;
+  const I18n = globalThis.LocationGuardI18n || { language: 'en', init: async function () {}, apply: function () {}, t: function (key) { return key; } };
+  const IP = globalThis.LocationGuardIPLookup;
 
   const geocoderKey = '5b3ce3597851110001cf6248dc55f0492abe4923aa33f4ca1722acb8';
   const geocoderUrl = 'https://api.openrouteservice.org/geocode';
@@ -22,6 +24,7 @@
   };
 
   Browser.init('options');
+  $.mobile.autoInitializePage = false;
 
   function Slider(opt) {
     this.opt = opt;
@@ -56,6 +59,7 @@
         paused: $('#paused').prop('checked'),
         hideIcon: $('#hideIcon').prop('checked'),
         updateAccuracy: $('#updateAccuracy').prop('checked'),
+        language: $('#language').val(),
       },
     ]);
     Browser.gui.refreshAllIcons();
@@ -427,10 +431,36 @@
     $('#cacheTime').text(ct == 0 ? "don't cache" : ct < 60 ? ct + ' minute' + (ct > 1 ? 's' : '') : h + ' hour' + (h > 1 ? 's' : ''));
   }
 
+  function renderFixedCoordinates(position) {
+    $('#fixedPosCoordinatesValue').text(Number(position.latitude).toFixed(6) + ', ' + Number(position.longitude).toFixed(6));
+  }
+  function ipErrorMessage(error) {
+    const code = error && (error.code || error.message) || 'network';
+    return I18n.t(code === 'rate_limited' ? 'errorRate' : code === 'timeout' ? 'errorTimeout' : code === 'invalid_coordinates' ? 'errorCoordinates' : code === 'invalid_response' ? 'errorInvalid' : code === 'http_error' ? 'errorHTTP' : 'errorNetwork');
+  }
+  function renderIpResult(result) {
+    $('#ipLookupResult').text([I18n.t('ip') + ': ' + result.ip, I18n.t('location') + ': ' + [result.country, result.region, result.city].filter(Boolean).join(' / '), I18n.t('coordinates') + ': ' + Number(result.latitude).toFixed(6) + ', ' + Number(result.longitude).toFixed(6), result.isp ? I18n.t('isp') + ': ' + result.isp : '', result.timezone ? I18n.t('timezone') + ': ' + result.timezone : '', I18n.t('source') + ': ' + result.providerLabel, I18n.t('fetchedAt') + ': ' + result.fetchedAt].filter(Boolean).join('\\n'));
+    $('#ipLookupActions').show();
+  }
+  async function queryIp(provider) {
+    const button=$('#lookupIp'); button.prop('disabled',true); $('#ipLookupError').text('');
+    try { const result=await Browser.rpc.call(null,'lookupIp',[provider || 'ipwho', I18n.language]); renderIpResult(result); window.__lgIpResult=result; }
+    catch(error) { $('#ipLookupError').text(ipErrorMessage(error)); }
+    finally { button.prop('disabled',false); }
+  }
+  async function applyIp(result, makeDefault, saveBookmark) {
+    if (!result) return; await saveFixedPos(L.latLng(result.latitude,result.longitude)); renderFixedCoordinates(result);
+    if (makeDefault) { const st=await Browser.storage.get(); await Browser.rpc.call(null,'saveOptions',[{defaultLevel:'fixed',paused:st.paused,hideIcon:st.hideIcon,updateAccuracy:st.updateAccuracy,language:st.language || 'auto'}]); $('#defaultLevel').val('fixed').selectmenu('refresh'); await Browser.gui.refreshAllIcons(); }
+    if (saveBookmark) { const name=$('#ipBookmarkName').val() || result.city || result.country || 'IP location'; const saved=await Browser.rpc.call(null,'upsertFixedPositionBookmark',[null,name,{latitude:result.latitude,longitude:result.longitude}]); if(saved && saved.error) $('#ipLookupError').text(saved.error); else renderFixedPositionBookmarks(saved.bookmarks,saved.bookmark.id); }
+  }
   function initPages() {
     $.mobile.ajaxEnabled = false;
 
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      const initial = await Browser.storage.get();
+      await I18n.init(initial.language || 'auto');
+      I18n.apply(document);
+      $.mobile.initializePage();
       $('#hideIcon').parent().toggle(!Browser.capabilities.permanentIcon()); // hiding the icon only works with page action (not browser action)
     });
 
@@ -450,6 +480,7 @@
         $('#paused').prop('checked', st.paused).checkboxradio('refresh');
         $('#hideIcon').prop('checked', st.hideIcon).checkboxradio('refresh');
         $('#updateAccuracy').prop('checked', st.updateAccuracy).checkboxradio('refresh');
+        $('#language').val(st.language || 'auto').selectmenu('refresh');
       } else if (page == 'levels') {
         const st = await Browser.storage.get();
         epsilon = st.epsilon;
@@ -481,6 +512,7 @@
         $('#fixedPosNoAPI').prop('checked', st.fixedPosNoAPI).checkboxradio('refresh');
 
         await initFixedPosMap();
+        renderFixedCoordinates(st.fixedPos);
       }
     });
   }
@@ -530,6 +562,15 @@
       upsertFixedPositionBookmark(true);
     });
     $('#deleteFixedPosBookmark').click(deleteFixedPositionBookmark);
+    $('#lookupIp').click(function(){ queryIp('ipwho'); });
+    $('#retryIp').click(function(){ queryIp('ipwho'); });
+    $('#lookupGeoJS').click(function(){ queryIp('geojs'); });
+    $('#lookupIPinfo').click(function(){ queryIp('ipinfo'); });
+    $('#applyIpFixed').click(function(){ applyIp(window.__lgIpResult,false,false); });
+    $('#applyIpDefault').click(function(){ applyIp(window.__lgIpResult,true,false); });
+    $('#applyIpBookmark').click(function(){ applyIp(window.__lgIpResult,false,true); });
+    $('#copyFixedPos').click(async function(){ await navigator.clipboard.writeText($('#fixedPosCoordinatesValue').text()); });
+    $('#language').change(async function(){ await saveOptions(); await I18n.init($(this).val()); I18n.apply(document); $('#language').selectmenu('refresh'); $('#defaultLevel').selectmenu('refresh'); $('input[type=checkbox]').checkboxradio('refresh'); await Browser.gui.refreshAllIcons(); });
 
     $('#restoreDefaults').click(restoreDefaults);
     $('#deleteCache').click(deleteCache);
