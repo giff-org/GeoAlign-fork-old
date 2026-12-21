@@ -57,7 +57,7 @@
   function showCurrentPosition() {
     navigator.geolocation.getCurrentPosition(drawPosition, function (err) {
       geoDone = true;
-      alert('The following error occurred while retrieving your location:\n\n' + err.message);
+      alert(I18n.t('demoError', [err && err.message ? err.message : 'unknown']));
     });
 
     showPressed = true;

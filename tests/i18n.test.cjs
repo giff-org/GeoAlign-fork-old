@@ -35,3 +35,13 @@ for (const file of fs.readdirSync('js', { recursive: true }).filter((name) => na
     assert.ok(en[match[1]] && zh[match[1]], `${file} references missing i18n key ${match[1]}`);
   }
 }
+for (const file of ['popup.html', 'options.html', 'demo.html', 'faq.html']) {
+  const source = fs.readFileSync(file, 'utf8');
+  assert.doesNotMatch(source, /<input\b[^>]*\bdata-i18n=/i, `${file} has an i18n attribute on input`);
+  const untranslated = source.replace(/<[^>]*data-i18n[^>]*>[^<]*<\/[^>]+>/gi, '');
+  assert.doesNotMatch(untranslated, /(?:Protection:|Accuracy:|Cache location for:)/, `${file} has an untranslated level label`);
+  const divBalance = (source.match(/<div\b/gi) || []).length - (source.match(/<\/div>/gi) || []).length;
+  assert.equal(divBalance, 0, `${file} div tags are unbalanced`);
+  assert.doesNotMatch(source, /<[^>]+\s(?:data-i18n|data-i18n-attr)="[^"]*"[^>]*\sdata-i18n(?:-attr)?=/i, `${file} has malformed duplicate i18n attributes`);
+}
+for (const key of ['minute', 'minutes', 'hour', 'hours']) assert.notEqual(zh[key].message, en[key].message, `${key} must be translated`);

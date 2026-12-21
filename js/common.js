@@ -716,16 +716,25 @@ globalThis.LocationGuard = (function () {
     return [16, 19, 32, 38, 128];
   };
 
+  function sanitizeLogValue(value, key) {
+    if (/^(ip|latitude|longitude|lastIpLookup|fixedPos|cachedPos|coords|position)$/i.test(String(key || ''))) return '[redacted]';
+    if (Array.isArray(value)) return value.map(function (item) { return sanitizeLogValue(item); });
+    if (value && typeof value == 'object') {
+      var safe = {};
+      Object.keys(value).forEach(function (name) { safe[name] = sanitizeLogValue(value[name], name); });
+      return safe;
+    }
+    return value;
+  }
+
   Browser.log = function () {
     if (!Browser.capabilities.isDebugging()) return;
-
-    console.log.apply(console, arguments);
-
+    var safeArgs = Array.prototype.map.call(arguments, function (value) { return sanitizeLogValue(value); });
+    console.log.apply(console, safeArgs);
     if (Browser.capabilities.logInBackgroundPage()) {
       var bp;
       if (browser.extension && browser.extension.getBackgroundPage) bp = browser.extension.getBackgroundPage();
-
-      if (bp && bp.console != console) bp.console.log.apply(bp.console, arguments);
+      if (bp && bp.console != console) bp.console.log.apply(bp.console, safeArgs);
     }
   };
 

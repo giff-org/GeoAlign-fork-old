@@ -463,5 +463,14 @@
   },
   "savedLocation": {
     "message": "Saved location"
+  },
+  "updateAccuracy": {
+    "message": "Update accuracy"
+  },
+  "siteModeUnavailable": {
+    "message": "This tab cannot use site-specific fixed mode. The fixed location was saved."
+  },
+  "fixedLocationNoAPI": {
+    "message": "Fixed location disables geolocation"
   }
 }

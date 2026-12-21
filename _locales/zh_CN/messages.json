@@ -246,16 +246,16 @@
     "message": "不缓存"
   },
   "minute": {
-    "message": "minute"
+    "message": "分钟"
   },
   "minutes": {
-    "message": "minutes"
+    "message": "分钟"
   },
   "hour": {
-    "message": "hour"
+    "message": "小时"
   },
   "hours": {
-    "message": "hours"
+    "message": "小时"
   },
   "protectionArea": {
     "message": "保护范围（红色）"
@@ -463,5 +463,14 @@
   },
   "savedLocation": {
     "message": "保存的位置"
+  },
+  "updateAccuracy": {
+    "message": "更新精度"
+  },
+  "siteModeUnavailable": {
+    "message": "此标签页无法切换站点固定模式，已保存固定位置。"
+  },
+  "fixedLocationNoAPI": {
+    "message": "固定位置会停用定位"
   }
 }

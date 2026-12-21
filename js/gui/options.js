@@ -226,8 +226,11 @@
     var position = { latitude: wrapped.lat, longitude: wrapped.lng };
 
     fixedPosMap.marker.setLatLng(latlng);
+    fixedPosMap.invalidateSize();
+    fixedPosMap.setView(latlng, fixedPosMap.getZoom(), { animate: false });
+    renderFixedCoordinates(position);
 
-    Browser.log('saving fixed position', position);
+    Browser.log('saving fixed position');
     await Browser.rpc.call(null, 'saveFixedPos', [position]);
   }
 

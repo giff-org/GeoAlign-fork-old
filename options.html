@@ -41,10 +41,10 @@
           <option value="real" data-i18n="real">Use real location</option>
         </select>
         <div data-role="controlgroup">
-          <label><input id="paused" type="checkbox" / data-i18n="pause">Pause</label>
-          <label><input id="hideIcon" type="checkbox" / data-i18n="hideIcon">Hide icon</label>
+          <label><input id="paused" type="checkbox" /><span data-i18n="pause">Pause</span></label>
+          <label><input id="hideIcon" type="checkbox" /><span data-i18n="hideIcon">Hide icon</span></label>
           <label
-            ><input id="updateAccuracy" type="checkbox" />Update accuracy
+            ><input id="updateAccuracy" type="checkbox" /><span data-i18n="updateAccuracy">Update accuracy</span>
             <p class="small-font no-space" data-i18n="accuracyHelp">adapts the reported accuracy to the amount of added noise</p></label
           >
         </div>
@@ -77,17 +77,17 @@
         <div class="ui-bar">
           <div class="no-space">
             <p style="float: left" class="no-space">
-              Protection: <b><span id="radius"></span> m</b>
+              <span data-i18n="protectionLabel">Protection:</span> <b><span id="radius"></span> m</b>
             </p>
             <p style="float: right" class="no-space">
-              Accuracy: <b><span id="accuracy"></span> m</b>
+              <span data-i18n="accuracyLabel">Accuracy:</span> <b><span id="accuracy"></span> m</b>
             </p>
             <p style="clear: both"></p>
           </div>
           <div id="setRadius" class="slider"></div>
 
           <div class="no-space">
-            Cache location for: <b><span id="cacheTime"></span></b>
+            <span data-i18n="cacheLabel">Cache location for:</span> <b><span id="cacheTime"></span></b>
           </div>
           <div id="setCacheTime" class="slider"></div>
         </div>
@@ -129,11 +129,9 @@
         </div>
 
         <div data-role="controlgroup" class="no-space">
-          <label>
-            <input id="fixedPosNoAPI" type="checkbox" />Fixed location disables geolocation
-            <p class="small-font no-space"><b>warning: </b data-i18n="permissionWarning"> this also disables the permission dialog</p>
-          </label>
-          <button class="ui-btn showFAQ" faq="fixed">What is a "fixed location"?</button>
+          <label><input id="fixedPosNoAPI" type="checkbox" /><span data-i18n="fixedLocationNoAPI">Fixed location disables geolocation</span></label>
+            <p class="small-font no-space"><b data-i18n="warning">warning:</b> <span data-i18n="permissionWarning">this also disables the permission dialog</span></p>
+          <button class="ui-btn showFAQ" faq="fixed" data-i18n="faqFixedTitle">What is a "fixed location"?</button>
         </div>
       </div>
     </div>
@@ -145,8 +143,8 @@
         <li data-icon="gear"><a href="#options" data-i18n="options">Options</a></li>
         <li data-icon="eye"><a href="#levels" data-i18n="levels">Privacy Levels</a></li>
         <li data-icon="location"><a href="#fixedPos" data-i18n="fixedLocation">Fixed Location</a></li>
-        <li data-icon="info"><a href="faq.html#general">FAQ</a></li>
-        <li data-icon="navigation"><a href="demo.html">Demo</a></li>
+        <li data-icon="info"><a href="faq.html#general" data-i18n="faq">FAQ</a></li>
+        <li data-icon="navigation"><a href="demo.html" data-i18n="demo">Demo</a></li>
       </ul>
     </div>
     <!-- /panel -->

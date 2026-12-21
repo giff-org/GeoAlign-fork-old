@@ -70,7 +70,9 @@
     try {
       const result=await Browser.rpc.call(null,'lookupIp',[provider || 'ipwho',I18n.language]); window.__lgIpResult=result;
       $('#ipLookupMessage').text(I18n.t('location') + ': ' + [result.country,result.region,result.city].filter(Boolean).join(' / ') + '\n' + I18n.t('coordinates') + ': ' + Number(result.latitude).toFixed(6) + ', ' + Number(result.longitude).toFixed(6));
-      $('#applyIpPopup,#applyIpDefaultPopup,#openOptionsIpPopup').show();
+      $('#applyIpPopup,#openOptionsIpPopup').show();
+      const canSetSite = /^https?:\/\//.test(url || '') && !!Util.extractDomain(url);
+      $('#applyIpDefaultPopup').toggle(canSetSite);
     } catch(error) {
       $('#ipLookupMessage').text(I18n.t('queryFailed')); $('#retryIpPopup,#geojsIpPopup,#ipinfoIpPopup,#openOptionsIpPopup').show();
     } finally { link.removeClass('ui-state-disabled'); resizePopup(); }
@@ -134,9 +136,10 @@
         break;
       case 'applyIpDefaultPopup':
         if (window.__lgIpResult) {
-          const st2=await Browser.storage.get();
           await Browser.rpc.call(null,'saveFixedPos',[{latitude:window.__lgIpResult.latitude,longitude:window.__lgIpResult.longitude}]);
-          await Browser.rpc.call(null,'saveOptions',[{defaultLevel:'fixed',paused:st2.paused,hideIcon:st2.hideIcon,updateAccuracy:st2.updateAccuracy,language:st2.language || 'auto'}]);
+          if (!/^https?:\/\//.test(url || '') || !Util.extractDomain(url)) { window.alert(I18n.t('siteModeUnavailable')); break; }
+          await Browser.rpc.call(null,'setDomainLevel',[Util.extractDomain(url),'fixed']);
+          await Browser.gui.refreshAllIcons();
         }
         Browser.gui.closePopup();
         break;
@@ -162,7 +165,7 @@
 
     const callUrl = await Browser.gui.getCallUrl(tabId);
     const st = await Browser.storage.get();
-    Browser.log('popup: callUrl', callUrl, 'settings', st);
+    Browser.log('popup state', { hasCallUrl: !!callUrl, paused: st.paused });
 
     var level;
 
