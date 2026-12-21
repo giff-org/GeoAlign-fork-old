@@ -45,3 +45,9 @@ for (const file of ['popup.html', 'options.html', 'demo.html', 'faq.html']) {
   assert.doesNotMatch(source, /<[^>]+\s(?:data-i18n|data-i18n-attr)="[^"]*"[^>]*\sdata-i18n(?:-attr)?=/i, `${file} has malformed duplicate i18n attributes`);
 }
 for (const key of ['minute', 'minutes', 'hour', 'hours']) assert.notEqual(zh[key].message, en[key].message, `${key} must be translated`);
+for (const file of ['popup.html', 'options.html', 'demo.html', 'faq.html']) {
+  const source = fs.readFileSync(file, 'utf8');
+  for (const match of source.matchAll(/<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="[^"]+"[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    assert.doesNotMatch(match[2], /<\s*[a-z][^>]*>/i, `${file} has nested markup below data-i18n`);
+  }
+}

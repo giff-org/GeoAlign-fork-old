@@ -22,6 +22,14 @@ const fetchOk = async () => { calls++; return {ok:true,status:200,json:async()=>
   await assert.rejects(api.lookup('geojs','en',async()=>({ok:true,status:200,json:async()=>({})})), /invalid_coordinates/);
   await assert.rejects(api.lookup('geojs','en',async()=>{const e=new Error();e.name='AbortError';throw e;}), /timeout/);
   await assert.rejects(api.lookup('unknown-provider', 'en', fetchOk), (error) => error.code === 'invalid_provider');
+  const commonContext = vm.createContext({ chrome: {}, console });
+  vm.runInContext(fs.readFileSync('js/common.js', 'utf8'), commonContext);
+  const circular = { ip: '203.0.113.7', lastIpLookup: { latitude: 1, longitude: 2 } };
+  circular.self = circular;
+  const safeLog = commonContext.LocationGuard.Browser._sanitizeLogValue(circular);
+  assert.equal(safeLog.ip, '[redacted]');
+  assert.equal(safeLog.lastIpLookup, '[redacted]');
+  assert.equal(safeLog.self, '[Circular]');
   assert.match(fs.readFileSync('js/common.js', 'utf8'), /sanitizeLogValue/);
   assert.match(fs.readFileSync('js/gui/popup.js', 'utf8'), /setDomainLevel.*fixed/s);
   console.log('ip lookup smoke ok');

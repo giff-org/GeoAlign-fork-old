@@ -101,9 +101,7 @@
       </div>
       <div data-role="popup" id="levels">
         <div data-role="controlgroup">
-          <input name="level" id="fixed" type="radio" /><label for="fixed" data-i18n="useFixed">Use fixed location</label> <input name="level" id="high" type="radio" /><label for="high"
-             data-i18n="high">High</label
-          >
+          <input name="level" id="fixed" type="radio" /><label for="fixed" data-i18n="useFixed">Use fixed location</label> <input name="level" id="high" type="radio" /><label for="high" data-i18n="high">High</label>
           <input name="level" id="medium" type="radio" /><label for="medium" data-i18n="medium">Medium</label> <input name="level" id="low" type="radio" /><label for="low" data-i18n="low">Low</label>
           <input name="level" id="real" type="radio" /><label for="real" data-i18n="real">Use real location</label>
         </div>
@@ -113,15 +111,15 @@
       </div>
       <ul data-role="listview" class="ui-alt-icon ui-nodisc-icon">
         <li data-icon="carat-r">
-          <a href="#" id="setLevel" data-i18n="setLevelFor">Set level for <b></b></a>
+          <a href="#" id="setLevel"><span data-i18n="setLevelFor">Set level for</span> <b></b></a>
         </li>
         <li id="savedFixedPositionItem" data-icon="carat-r">
-          <a href="#" id="setFixedPosition" data-i18n="fixedLocationLabel">Fixed location: <b></b></a>
+          <a href="#" id="setFixedPosition"><span data-i18n="fixedLocationLabel">Fixed location:</span> <b></b></a>
         </li>
         <li data-icon="pause"><a href="#" id="pause"></a></li>
         <li data-icon="pin"><a href="#" id="hideIcon" data-i18n="hideIcon">Hide icon</a></li>
         <li data-icon="location"><a href="#" id="lookupIp" data-i18n="currentIPQuick">Quick locate by current IP</a></li>
-        <li id="ipLookupState" data-icon="none" style="display:none"><span id="ipLookupMessage"></span><a href="#" id="retryIpPopup" data-i18n="retry">Retry</a><a href="#" id="geojsIpPopup" data-i18n="useGeoJS">Use GeoJS</a><a href="#" id="ipinfoIpPopup" data-i18n="useIPinfo">Use IPinfo</a><a href="#" id="openOptionsIpPopup" data-i18n="openOptions">Open in Options</a><a href="#" id="applyIpPopup" data-i18n="applyFixed">Apply to fixed location</a><a href="#" id="applyIpDefaultPopup" data-i18n="applyAndDefault">Apply and make default fixed location</a></li>
+        <li id="ipLookupState" data-icon="none" style="display:none"><span id="ipLookupMessage"></span><a href="#" id="retryIpPopup" data-i18n="retry">Retry</a><a href="#" id="geojsIpPopup" data-i18n="useGeoJS">Use GeoJS</a><a href="#" id="ipinfoIpPopup" data-i18n="useIPinfo">Use IPinfo</a><a href="#" id="openOptionsIpPopup" data-i18n="openOptions">Open in Options</a><a href="#" id="applyIpPopup" data-i18n="applyFixed">Apply to fixed location</a><a href="#" id="applyIpDefaultPopup" data-i18n="applyAndFixSite">Apply and make default fixed location</a></li>
         <li data-icon="gear"><a href="#" id="options" data-i18n="options">Options</a></li>
         <li data-icon="info"><a href="#" id="faq" data-i18n="faq">What is Location Guard?</a></li>
       </ul>

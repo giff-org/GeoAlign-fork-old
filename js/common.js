@@ -716,16 +716,19 @@ globalThis.LocationGuard = (function () {
     return [16, 19, 32, 38, 128];
   };
 
-  function sanitizeLogValue(value, key) {
+  function sanitizeLogValue(value, key, seen) {
     if (/^(ip|latitude|longitude|lastIpLookup|fixedPos|cachedPos|coords|position)$/i.test(String(key || ''))) return '[redacted]';
-    if (Array.isArray(value)) return value.map(function (item) { return sanitizeLogValue(item); });
-    if (value && typeof value == 'object') {
-      var safe = {};
-      Object.keys(value).forEach(function (name) { safe[name] = sanitizeLogValue(value[name], name); });
-      return safe;
-    }
-    return value;
+    if (!value || typeof value != 'object') return value;
+    seen = seen || new WeakSet();
+    if (seen.has(value)) return '[Circular]';
+    seen.add(value);
+    if (Array.isArray(value)) return value.map(function (item) { return sanitizeLogValue(item, '', seen); });
+    var safe = {};
+    Object.keys(value).forEach(function (name) { safe[name] = sanitizeLogValue(value[name], name, seen); });
+    return safe;
   }
+
+  Browser._sanitizeLogValue = sanitizeLogValue;
 
   Browser.log = function () {
     if (!Browser.capabilities.isDebugging()) return;

@@ -429,7 +429,7 @@
     "message": "位置缓存时间："
   },
   "permissionWarning": {
-    "message": " 这也会停用定位权限对话框"
+    "message": "这也会停用定位权限对话框"
   },
   "fixedLocationLabel": {
     "message": "固定位置："
@@ -441,7 +441,7 @@
     "message": "选择常用位置……"
   },
   "saveNew": {
-    "message": "新建保存"
+    "message": "存为常用位置"
   },
   "exampleHome": {
     "message": "例如：家"
@@ -462,7 +462,7 @@
     "message": "删除"
   },
   "savedLocation": {
-    "message": "保存的位置"
+    "message": "常用位置"
   },
   "updateAccuracy": {
     "message": "更新精度"
@@ -472,5 +472,8 @@
   },
   "fixedLocationNoAPI": {
     "message": "固定位置会停用定位"
+  },
+  "applyAndFixSite": {
+    "message": "应用并固定当前站点"
   }
 }

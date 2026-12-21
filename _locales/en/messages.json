@@ -429,7 +429,7 @@
     "message": "Cache location for:"
   },
   "permissionWarning": {
-    "message": " this also disables the permission dialog"
+    "message": "this also disables the permission dialog"
   },
   "fixedLocationLabel": {
     "message": "Fixed location:"
@@ -441,7 +441,7 @@
     "message": "Select a saved location..."
   },
   "saveNew": {
-    "message": "Save new"
+    "message": "Save as saved location"
   },
   "exampleHome": {
     "message": "For example: Home"
@@ -472,5 +472,8 @@
   },
   "fixedLocationNoAPI": {
     "message": "Fixed location disables geolocation"
+  },
+  "applyAndFixSite": {
+    "message": "Apply & fix this site"
   }
 }
