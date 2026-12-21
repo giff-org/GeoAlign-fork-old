@@ -46,6 +46,7 @@
         "<all_urls>"
       ],
       "js": [
+        "js/i18n.js",
         "js/common.js",
         "js/content/content.js"
       ],

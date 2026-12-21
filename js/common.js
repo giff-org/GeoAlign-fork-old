@@ -424,6 +424,7 @@ globalThis.LocationGuard = (function () {
       state = state || { callUrl: '', apiCalls: 0 };
 
       const st = await Browser.storage.get();
+      if (globalThis.LocationGuardI18n && globalThis.LocationGuardI18n.loadMessages) await globalThis.LocationGuardI18n.loadMessages(st.language || 'auto');
       var domain = Util.extractDomain(state.callUrl);
       var level = st.domainLevel[domain] || st.defaultLevel;
 
@@ -433,8 +434,8 @@ globalThis.LocationGuard = (function () {
         defaultPrivate: !st.paused && st.defaultLevel != 'real',
         apiCalls: state.apiCalls,
         title:
-          'Location Guard\n' +
-          (st.paused ? 'Paused' : level == 'real' ? 'Using your real location' : level == 'fixed' ? 'Using a fixed location' : 'Privacy level: ' + level),
+          (globalThis.LocationGuardI18n ? globalThis.LocationGuardI18n.t('extensionName') : 'Location Guard') + '\n' +
+          (st.paused ? (globalThis.LocationGuardI18n ? globalThis.LocationGuardI18n.t('pausedTitle') : 'Paused') : level == 'real' ? (globalThis.LocationGuardI18n ? globalThis.LocationGuardI18n.t('realTitle') : 'Using your real location') : level == 'fixed' ? (globalThis.LocationGuardI18n ? globalThis.LocationGuardI18n.t('fixedTitle') : 'Using a fixed location') : (globalThis.LocationGuardI18n ? globalThis.LocationGuardI18n.t('privacyTitle', [level]) : 'Privacy level: ' + level)),
       };
       return info;
     },
