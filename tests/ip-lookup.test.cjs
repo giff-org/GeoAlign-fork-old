@@ -30,6 +30,12 @@ const fetchOk = async () => { calls++; return {ok:true,status:200,json:async()=>
   assert.equal(safeLog.ip, '[redacted]');
   assert.equal(safeLog.lastIpLookup, '[redacted]');
   assert.equal(safeLog.self, '[Circular]');
+  const shared = { value: 'safe' };
+  const sharedResult = commonContext.LocationGuard.Browser._sanitizeLogValue({ first: shared, second: shared });
+  assert.equal(sharedResult.first.value, 'safe');
+  assert.equal(sharedResult.second.value, 'safe');
+  assert.notEqual(sharedResult.first, '[Circular]');
+  assert.notEqual(sharedResult.second, '[Circular]');
   assert.match(fs.readFileSync('js/common.js', 'utf8'), /sanitizeLogValue/);
   assert.match(fs.readFileSync('js/gui/popup.js', 'utf8'), /setDomainLevel.*fixed/s);
   console.log('ip lookup smoke ok');

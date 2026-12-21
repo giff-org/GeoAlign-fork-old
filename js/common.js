@@ -722,10 +722,14 @@ globalThis.LocationGuard = (function () {
     seen = seen || new WeakSet();
     if (seen.has(value)) return '[Circular]';
     seen.add(value);
-    if (Array.isArray(value)) return value.map(function (item) { return sanitizeLogValue(item, '', seen); });
-    var safe = {};
-    Object.keys(value).forEach(function (name) { safe[name] = sanitizeLogValue(value[name], name, seen); });
-    return safe;
+    try {
+      if (Array.isArray(value)) return value.map(function (item) { return sanitizeLogValue(item, '', seen); });
+      var safe = {};
+      Object.keys(value).forEach(function (name) { safe[name] = sanitizeLogValue(value[name], name, seen); });
+      return safe;
+    } finally {
+      seen.delete(value);
+    }
   }
 
   Browser._sanitizeLogValue = sanitizeLogValue;
