@@ -330,7 +330,7 @@
     }
 
     showFixedPositionOnMap(result.position);
-    setFixedPositionBookmarkMessage('Using saved location: ' + result.bookmark.name);
+    setFixedPositionBookmarkMessage(I18n.t('usingSaved', [result.bookmark.name]));
   }
 
   async function deleteFixedPositionBookmark() {
